@@ -22,8 +22,7 @@ npx skills add baserow/baserow-mcp
 
 ## Self-hosted requirements
 
-- Baserow 2.4.3 or newer. Older versions don't have `/mcp` or sign-in; use an [endpoint key](#endpoint-keys) there.
-- `BASEROW_MCP_OAUTH_ENABLED=true` on the backend. It's off by default.
+- Baserow 3.0.0 or newer. Older versions don't have `/mcp` or sign-in; use an [endpoint key](#endpoint-keys) there.
 - A public HTTPS backend URL, so hosted apps like Claude.ai and ChatGPT can reach it, and outbound HTTPS from the backend, which fetches the apps' client metadata.
 - Your reverse proxy sends `/mcp` and paths under `/mcp/`, `/oauth/`, `/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource` to the backend. Match `/mcp` exactly, not as a prefix: the frontend serves the sign-in page at `/mcp-authorize/`.
 
@@ -35,7 +34,7 @@ See [MCP OAuth sign-in for self-hosted Baserow](https://github.com/baserow/baser
 |---|---|---|
 | Claude Code | [Plugin](#claude-code) | Same plugin, enter your URL when asked |
 | Claude.ai, Claude Desktop | [Custom connector](#claudeai-and-claude-desktop) | Same, with your URL |
-| ChatGPT | [Custom MCP server](#chatgpt) | Same, with your URL |
+| ChatGPT | [Plugin](#chatgpt) | [Custom MCP server](#chatgpt) |
 | Codex | [Plugin](#codex) | `codex mcp add baserow --url <your url>` |
 | GitHub Copilot CLI | [Plugin](#github-copilot-cli) | [Server only](#github-copilot-cli) |
 | Gemini CLI | `gemini extensions install https://github.com/baserow/baserow-mcp` | `gemini mcp add -s user -t http baserow <your url>` |
@@ -62,7 +61,9 @@ Customize → Connectors → + Add → Add custom connector. Name it Baserow and
 
 ### ChatGPT
 
-Open Plugins, select the plus button, then Add custom MCP server, and enter your server URL. Menu names change often. On Business and Enterprise plans an admin has to allow custom MCP servers first.
+On baserow.io, open the [Baserow plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ad1e88b30448191a7c737bf94273c9e) and select Connect.
+
+On self-hosted Baserow, open Plugins, select the plus button, then Add custom MCP server, and enter your server URL. Menu names change often. On Business and Enterprise plans an admin has to allow custom MCP servers first.
 
 ### Codex
 
@@ -110,11 +111,12 @@ To add only the server, without the plugin:
 
 Your agent opens a Baserow page in your browser. Sign in, pick the workspace and tick the tools the agent may use. The tools are grouped by what they do:
 
-- **Workspace**: search everything the user can see.
+- **Workspace**: search everything the user can see; undo and redo changes made through the connection.
 - **Databases**: read databases, tables, fields, views, rows and row comments; create and change them, including view sorts, hidden fields and row colours, and post comments; delete rows, fields, views, filters and row colours.
 - **Automations**: read workflows and their nodes; create automations and workflows, change nodes, and publish or pause workflows; delete nodes.
 - **Dashboards**: read dashboards and widget figures; create dashboards and widgets and change them; delete widgets.
 - **Application builders**: read pages, data sources, elements and actions; create and change applications, pages, elements, actions, styles and themes, and set up login; delete table columns and menu items.
+- **Data sources**: read and change the filters of application and dashboard data sources and of automation nodes that read rows.
 - **Audit log**: read who did what in the workspace. Needs an advanced or enterprise licence and a workspace admin.
 
 The Read only preset is ticked on a first connection. It covers search and reading databases, dashboards and application builders, so turn on anything else you want the agent to use. Row comments, row colours and charts need a premium licence. Which tools you see depends on your Baserow version.
@@ -139,19 +141,19 @@ To change the workspace, sign in again: re-authenticate the server in your agent
 
 ### Endpoint keys
 
-Without sign-in, on a Baserow version older than the [self-hosted requirements](#self-hosted-requirements) or with `BASEROW_MCP_OAUTH_ENABLED` off, use an endpoint key. The plugin doesn't set this up. Copy the endpoint URL from My settings → MCP server. It ends in `/sse` and contains your key. Add it by hand to an agent that supports SSE servers, such as Claude Code, Cursor or VS Code; Codex and Goose don't:
+Before Baserow 3.0.0 there's no sign-in, so use an endpoint key. On newer versions sign in instead: endpoint URLs are deprecated and will be removed. The plugin doesn't set this up. Copy the endpoint URL from My settings → MCP server. It ends in `/sse` and contains your key. Add it by hand to an agent that supports SSE servers, such as Claude Code, Cursor or VS Code; Codex and Goose don't:
 
 ```
 npx add-mcp "<endpoint url>" -t sse -n baserow -g -a claude-code
 ```
 
-Newer versions also accept the key as a header on `/mcp`, which is useful for scripts:
+Baserow 3.0.0 and newer also accept the key as a header on `/mcp`. That isn't deprecated, and is meant for scripts and apps that can't sign in:
 
 ```
 npx add-mcp https://baserow.example.com/mcp -n baserow -g -a claude-code -h "Authorization: Bearer <key>"
 ```
 
-The key gives full access to its workspace. `-g` writes it to your user config instead of the current folder, so it can't end up in a commit.
+Anyone with the key can use its tools as you. A new key can read the workspace and create, update and delete rows. `-g` writes it to your user config instead of the current folder, so it can't end up in a commit.
 
 ## Privacy and support
 

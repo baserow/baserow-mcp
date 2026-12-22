@@ -4,10 +4,10 @@ description: Use when the user asks to read, build, change, publish or pause Bas
 ---
 
 Automation tools are off until the user turns them on, even with the "Read only" preset:
-`list_workflows`, `list_nodes` are in "Read automations"; `create_automation`,
-`update_automation`, `create_workflows`, `add_nodes`, `update_nodes`,
-`publish_workflow`, `pause_workflow` are in "Edit automations"; `delete_nodes` is in
-"Delete in automations".
+under Automations, `list_workflows` and `list_nodes` are in "Read workflows and nodes";
+`create_automation`, `update_automation`, `create_workflows`, `add_nodes`,
+`update_nodes`, `publish_workflow` and `pause_workflow` are in "Create and change";
+`delete_nodes` is in "Delete".
 
 Call `list_workflows` to find automations and their workflows, and `list_nodes` before
 changing a workflow. It returns each node's ID, type, position and output paths. Row
@@ -80,7 +80,9 @@ its changes. It can't change a node's type or a trigger's settings.
 
 Show the user what will change before `update_nodes` or `delete_nodes`. `delete_nodes` moves
 nodes to the trash, and a router with nodes on its branches can't be deleted. There's no
-tool to delete a workflow or an automation.
+tool to delete a workflow or an automation. To change the filters of a node that lists,
+gets or aggregates rows, use the data source filter tools the `baserow-app-builder` skill
+describes, with the kind `automation_node`.
 
 ## Publishing
 
