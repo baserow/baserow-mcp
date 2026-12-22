@@ -112,6 +112,14 @@ test("a wrong manifest name is reported", () => {
   assert.match(checkSync(m).join("\n"), /gemini-extension\.json: name must be "baserow", got "other"/);
 });
 
+test("an OpenAI subtitle over 30 characters is reported", () => {
+  const m = validManifests();
+  m.agentPlugin.extensions = { "com.openai": { interface: { shortDescription: "x".repeat(31) } } };
+  assert.match(checkSync(m).join("\n"), /plugin\.json: shortDescription must be 30 characters or fewer, got 31/);
+  m.agentPlugin.extensions["com.openai"].interface.shortDescription = "x".repeat(30);
+  assert.deepEqual(checkSync(m), []);
+});
+
 test("a wrong marketplace name is reported", () => {
   for (const key of ["claudeMarketplace", "codexMarketplace"]) {
     const m = validManifests();

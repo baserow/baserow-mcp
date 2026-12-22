@@ -15,6 +15,7 @@ import { parse as parseYaml } from "yaml";
 export const SERVER_NAME = "baserow";
 const CLAUDE_URL = "${user_config.mcp_url}";
 const README = "README.md";
+const OPENAI_SUBTITLE_MAX = 30;
 
 export const FILES = {
   claudePlugin: ".claude-plugin/plugin.json",
@@ -139,6 +140,11 @@ export function checkSync(m) {
     if (m[key] && m[key].name !== SERVER_NAME) {
       errors.push(`${FILES[key]}: name must be "${SERVER_NAME}", got "${m[key].name}"`);
     }
+  }
+  // The OpenAI Platform rejects a plugin whose subtitle is longer than this.
+  const subtitle = m.agentPlugin?.extensions?.["com.openai"]?.interface?.shortDescription;
+  if (typeof subtitle === "string" && subtitle.length > OPENAI_SUBTITLE_MAX) {
+    errors.push(`${FILES.agentPlugin}: shortDescription must be ${OPENAI_SUBTITLE_MAX} characters or fewer, got ${subtitle.length}`);
   }
   return errors;
 }

@@ -18,7 +18,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Baserow",
-        "shortDescription": "Work with Baserow databases, automations and apps",
+        "shortDescription": "Build and manage Baserow data",
         "longDescription": "Connect a Baserow workspace to read and change its data. Search the workspace, read and change rows and their comments, build databases, tables, fields and views, build and publish automation workflows, build dashboards and application builder pages, and read the audit log. You sign in with your Baserow account, pick one workspace and choose which tools the agent may use; only search and the read tools for databases, dashboards and application builders are ticked by default. Works with baserow.io; for self-hosted Baserow, add your own server URL as a custom MCP server.",
         "developerName": "Baserow",
         "category": "Productivity",
