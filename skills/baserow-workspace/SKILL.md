@@ -17,15 +17,20 @@ A row result has its `table_id` and `row_id` in its metadata. Use them with
 built in the background, so something created a moment ago may not show up yet. If
 search finds nothing, look it up with the list tools instead.
 
-`search_workspace` is in "Search the workspace", part of the "Read only" preset.
+`search_workspace` is in "Search the workspace" under Workspace, part of the "Read only"
+preset.
 
 ## Row comments
 
-`list_row_comments` reads a row's comments as plain text, newest first, in "Read
-databases". `create_row_comments` posts plain text comments, at most 100 a call, in
-"Edit databases". Mentions aren't supported. Both take the `table_id` and `row_id`, and
-need a premium licence. Comments can't be edited or deleted with these tools, so show
-the user the text before posting.
+`list_row_comments` reads the comments of one row as plain text, newest first.
+`search_row_comments` finds comments across a database, newest first, by table, author,
+mentioned user or date. A page can be short or empty while `has_more` is true, so go on to
+the next `page`. Both are in "Read tables and rows" under Databases.
+
+`create_row_comments` posts plain text comments, at most 100 a call, and is in "Create and
+change" there. It can't mention users. Comments can't be edited, deleted or undone with
+these tools, so show the user the text before posting. All three tools need a premium
+licence.
 
 ## Audit log
 

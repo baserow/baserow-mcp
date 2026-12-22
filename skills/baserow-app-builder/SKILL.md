@@ -4,9 +4,9 @@ description: Use when the user asks to read, build or change a Baserow applicati
 ---
 
 `list_builders`, `list_pages`, `list_data_sources`, `list_elements` and
-`list_element_actions` are in "Read application builders", part of the "Read only"
-preset. The create, update, move, style and theme tools are in "Edit application
-builders", and `delete_element_items` is in "Delete in application builders".
+`list_element_actions` are in "Read application builders" under Application builder, part
+of the "Read only" preset. The create, update, move, style and theme tools are in "Create
+and change" there, and `delete_element_items` is in "Delete".
 
 A request for an application, app or website means an application builder. Create one
 with `create_builder`, then add pages with `create_pages`. There's no tool to delete an
@@ -20,13 +20,18 @@ roles. Then `list_data_sources`, `list_elements` and `list_element_actions` for 
 Headers, footers and their data sources are on a shared page and show up with
 `page_name` `"[shared]"`.
 
+`update_builder` renames an application or sets its login page, and `update_data_source`
+changes a data source's name, table, view, row ID or search.
+
 ## Building a page
 
 1. Create the pages with `create_pages`. A path like `/products/:id` adds `id` as a
    text parameter unless `path_params` says `numeric`.
 2. Connect the page to a table with `create_data_sources`: `list_rows` for many rows,
-   `get_row` for one. To filter or sort rows, point `view_id` at a database view; set
-   that view up first with the `baserow-databases` skill.
+   `get_row` for one. Sort a `list_rows` data source with `sortings`, and filter it as
+   described below. Or point `view_id` at a database view, set up with the
+   `baserow-databases` skill, to use its filters and sorts. `update_data_source` can't
+   change `sortings`, so to change the order later, use a view.
 3. Add elements: `create_layout_elements` (column, simple_container, header, footer,
    menu), `create_display_elements` (heading, text, button, link, image),
    `create_collection_elements` (table, repeat) and `create_form_elements`
@@ -41,6 +46,20 @@ Headers, footers and their data sources are on a shared page and show up with
 that creates it, and formulas need real IDs, so add anything that reads an input or data
 source from that call in a second call, with the IDs it returned. Calling it again
 creates everything again, so after errors resend only the failed items.
+
+## Data source filters
+
+The filters of a data source that reads rows are separate from those of its view. The
+same tools work on dashboard widgets and on automation nodes that list, get or aggregate
+rows. They're under Data sources, off even with the "Read only" preset:
+`list_filterable_data_sources` and `list_service_filters` in "Read filters", and
+`update_service_filters` in "Change filters".
+
+1. `list_filterable_data_sources` gives the `kind` and `id` of each.
+2. `list_service_filters` shows its filters, and the fields, filter types and select
+   options you can use.
+3. `update_service_filters` adds, changes and deletes filters. When one operation is
+   invalid, none are saved.
 
 ## Formulas
 
@@ -74,7 +93,7 @@ editor. When `update_page` changes a page's parameters, its result lists in
 `update_element` changes an element's text and settings, table columns
 (`add_table_columns`, `update_table_columns`, `reorder_table_columns`) and menu items. It
 deletes nothing: `delete_element_items` removes columns or menu items, with their click
-actions, and can't be undone, so only remove what the user asked for.
+actions. Only remove what the user asked for; `undo` can restore both for a limited time.
 `update_element_style` changes borders, spacing, colours and widths. `move_elements`
 moves elements within their page.
 

@@ -44,10 +44,21 @@ have a `code`, such as `not_found`, `permission_denied`, `invalid_input`, `confl
 the failed items. A call that fails as a whole returns an error message instead, such as
 "Not found in this workspace." or "Invalid arguments. …".
 
-Changes made through these tools can't be undone with Baserow's undo. Deleted rows,
-fields, views, nodes and widgets go to the trash, where the user can restore them for 3
-days by default. A feature that needs a licence the user doesn't have says so; tell the
-user instead of retrying.
+`undo` takes back the latest change made through this connection, with everything that
+one call changed, and `redo` restores it until another change is made. They're in "Undo
+and redo changes" under Workspace, which is off until the user turns it on. By default
+changes can be undone for 2 hours; after that `undo` returns an empty list. It never
+touches changes made in Baserow itself, and Ctrl+Z in Baserow doesn't undo yours.
+
+`set_theme`, `publish_workflow` and `create_row_comments` can't be undone. `undo` skips
+them and takes back the change before them, so don't call it when one of them was your
+last change. Every chat on this connection shares one history, so the latest change can
+also come from another chat. Tell the user what you expect to undo, then check the result,
+which lists what was undone and what `failed`.
+
+Deleted rows, fields, views, nodes and widgets also go to the trash, where the user can
+restore them for 3 days by default. A feature that needs a licence the user doesn't have
+says so; tell the user instead of retrying.
 
 ## Missing tools or data
 
@@ -61,7 +72,7 @@ version doesn't have it. Don't retry the call. New tools stay off for existing
 connections, and the "Read only" preset at sign-in only turns on search and the read
 tools for databases, dashboards and application builders. Ask the user to click Edit
 tools next to the app under My settings → MCP server, and turn on the group with the
-tool, such as "Edit databases" or "Read automations". The change applies without
+tool, such as "Create and change" under Databases. The change applies without
 signing in again, though some agents need a new session to see it. With an endpoint
 key, tools can only be changed through the API.
 
