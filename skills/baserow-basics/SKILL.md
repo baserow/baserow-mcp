@@ -26,11 +26,19 @@ exactly as the schema returns them.
 ## Rows
 
 Read rows with `list_table_rows` and a search term instead of reading the whole table.
-It returns `count`, the total number of matching rows, and one page of at most `size`
-rows (100 by default, 200 at most). When `count` is larger than the rows you got, fetch
-the next `page` or narrow the search before saying a row doesn't exist. Search may skip
-link-to-table, boolean, collaborator and duration fields, so when a search on one of
-those values finds nothing, page through the rows and compare the field yourself.
+It returns at most `size` rows (100 by default, 200 at most) and, on the first call,
+`count`, the total number of matching rows. While more rows follow, the result has a
+`cursor`: call again with the same arguments and that `cursor`, or narrow the search,
+before saying a row doesn't exist. Search may skip link-to-table, boolean, collaborator
+and duration fields, so when a search on one of those values finds nothing, read on
+through all the rows and compare the field yourself.
+
+Rows come in the order people arranged them in. To get only the first or last rows by a
+field, set `order_by` to its name, with a leading `-` to sort descending, and keep `size`
+small. `id` gives the oldest rows first and `-id` the newest.
+
+On older servers `list_table_rows` has no `cursor` or `order_by`. There, fetch the next
+`page` while `count` is larger than the number of rows you got so far.
 
 `create_rows` and `update_rows` take values by field name. Before `update_rows` or
 `delete_rows`, show the user which rows will change. Send at most 200 rows a call.
