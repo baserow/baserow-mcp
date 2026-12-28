@@ -2,6 +2,15 @@
 
 Each release is tagged `v<version>`, matching the version in every manifest. Publishing a GitHub release for the tag publishes `server.json` to the MCP Registry.
 
+## 1.0.1 (unreleased)
+
+Needs Baserow 3.0.0 or newer. The 1.0.0 notes say 2.4.3, but `/mcp` and sign-in first shipped in 3.0.0.
+
+- The skills cover `undo` and `redo`, `search_row_comments`, `update_builder`, `update_data_source` and the data source filter tools, and no longer say that changes can't be undone.
+- The skills name the tool groups the way My settings → MCP server shows them.
+- README: installing the ChatGPT plugin, no more `BASEROW_MCP_OAUTH_ENABLED`, and endpoint URLs are deprecated.
+- The ChatGPT listing subtitle fits OpenAI's limit of 30 characters.
+
 ## 1.0.0 (2026-11-17)
 
 Needs Baserow 2.4.3 or newer.

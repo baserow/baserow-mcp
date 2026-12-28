@@ -3,10 +3,9 @@ name: baserow-databases
 description: Use when the user asks to create or change Baserow databases, tables, fields, views, view filters, sorts, hidden fields or row colours through the Baserow MCP server. Read baserow-basics first for rows, results and missing tools.
 ---
 
-These tools change the structure of a database. Creating and changing is in "Edit
-databases"; `delete_fields`, `delete_views`, `delete_view_filters` and
-`delete_row_colours` are in "Delete in databases". Both are off until the user turns
-them on.
+These tools change the structure of a database. Creating and changing is in "Create and
+change" under Databases; `delete_fields`, `delete_views`, `delete_view_filters` and
+`delete_row_colours` are in "Delete" there. Both are off until the user turns them on.
 
 Call `get_table_schema` before changing a table, and `list_views` before changing a
 view. Fields, views, filters and sorts take field IDs; rows take field names.

@@ -3,10 +3,10 @@ name: baserow-dashboards
 description: Use when the user asks to read, build or change Baserow dashboards or their widgets, or asks for the figures a dashboard shows, through the Baserow MCP server. Read baserow-basics first for results and missing tools.
 ---
 
-`list_dashboards`, `list_widgets` and `get_widget_data` are in "Read dashboards", part of
-the "Read only" preset. `create_dashboard`, `update_dashboard`, `create_widgets` and
-`update_widgets` are in "Edit dashboards", and `delete_widgets` is in "Delete in
-dashboards".
+The tools are grouped under Dashboards. `list_dashboards`, `list_widgets` and
+`get_widget_data` are in "Read dashboards and widgets", part of the "Read only" preset.
+`create_dashboard`, `update_dashboard`, `create_widgets` and `update_widgets` are in
+"Create and change", and `delete_widgets` is in "Delete".
 
 ## Reading
 
@@ -34,8 +34,9 @@ Charts and pie charts need a premium licence. Aggregations include `sum`, `avera
 `min`, `max`, `median`, `std_dev`, `variance`, `count`, `not_empty_count`, `empty_count`
 and `unique_count`; which fit depends on the field type. `count` counts rows, and
 `not_empty_count` counts rows where the field has a value. To aggregate only some rows,
-give a `view_id` and filter that view with the `baserow-databases` skill. Widgets can't
-have filters of their own.
+give a `view_id` and filter that view with the `baserow-databases` skill. To filter one
+widget without a view, use the data source filter tools the `baserow-app-builder` skill
+describes, with the kind `dashboard_data_source`.
 
 ```json
 { "type": "summary", "title": "Open deals", "table_id": 12, "field_id": 41, "aggregation_type": "sum", "view_id": 7 }
