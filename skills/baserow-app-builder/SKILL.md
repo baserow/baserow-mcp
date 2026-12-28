@@ -28,10 +28,11 @@ changes a data source's name, table, view, row ID or search.
 1. Create the pages with `create_pages`. A path like `/products/:id` adds `id` as a
    text parameter unless `path_params` says `numeric`.
 2. Connect the page to a table with `create_data_sources`: `list_rows` for many rows,
-   `get_row` for one. Sort a `list_rows` data source with `sortings`, and filter it as
-   described below. Or point `view_id` at a database view, set up with the
-   `baserow-databases` skill, to use its filters and sorts. `update_data_source` can't
-   change `sortings`, so to change the order later, use a view.
+   `get_row` for one. To sort a `list_rows` data source, point `view_id` at a database
+   view, set up with the `baserow-databases` skill: the data source uses its filters and
+   sorts, and you can change the order later through the view. Only use `sortings` for an
+   order that won't change: they replace the view's sorts, and `update_data_source` can't
+   change or remove them. Filter the data source itself as described below.
 3. Add elements: `create_layout_elements` (column, simple_container, header, footer,
    menu), `create_display_elements` (heading, text, button, link, image),
    `create_collection_elements` (table, repeat) and `create_form_elements`

@@ -25,7 +25,9 @@ preset.
 `list_row_comments` reads the comments of one row as plain text, newest first.
 `search_row_comments` finds comments across a database, newest first, by table, author,
 mentioned user or date. A page can be short or empty while `has_more` is true, so go on to
-the next `page`. Both are in "Read tables and rows" under Databases.
+the next `page`. Page 100 is the last one: if `has_more` is still true there, search again
+from page 1 with `created_before` set to the `created_on` of the oldest comment you got.
+Both are in "Read tables and rows" under Databases.
 
 `create_row_comments` posts plain text comments, at most 100 a call, and is in "Create and
 change" there. It can't mention users. Comments can't be edited, deleted or undone with

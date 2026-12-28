@@ -54,7 +54,9 @@ touches changes made in Baserow itself, and Ctrl+Z in Baserow doesn't undo yours
 them and takes back the change before them, so don't call it when one of them was your
 last change. Every chat on this connection shares one history, so the latest change can
 also come from another chat. Tell the user what you expect to undo, then check the result,
-which lists what was undone and what `failed`.
+which lists what was undone and what `failed`. A call that made many changes can end up
+only partly undone, even when nothing in the result has `failed` true, so read the
+affected data before telling the user that all of it was undone.
 
 Deleted rows, fields, views, nodes and widgets also go to the trash, where the user can
 restore them for 3 days by default. A feature that needs a licence the user doesn't have
